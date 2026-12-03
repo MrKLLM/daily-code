@@ -48,6 +48,61 @@ env/
 # ===== another=====
 node_modules/
 
+# ===== Temp / 临时实验目录 =====
+Temp/
+temp/
+
+# ===== Java =====
+*.class
+.classpath
+.project
+.settings/
+
+# ===== C# extras =====
+*.csproj.user
+
+# ===== VHDL / Quartus =====
+*.qpf
+*.qsf
+*.qws
+*.qsd
+db/
+incremental_db/
+output_files/
+
+# ===== 机器学习模型权重 =====
+*.pth
+*.pt
+*.h5
+*.keras
+*.onnx
+*.safetensors
+*.ckpt
+
+# ===== 训练日志目录 =====
+logs/
+
+# ===== Jupyter Notebook =====
+.ipynb_checkpoints/
+
+# ===== 压缩包 / 归档 =====
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.bz2
+*.xz
+
+# ===== Office / PDF（作业提交文件）=====
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.pptx
+*.ppt
+*.pdf
+
 # ===== 数据库文件 =====
 # SQL 脚本
 *.sql

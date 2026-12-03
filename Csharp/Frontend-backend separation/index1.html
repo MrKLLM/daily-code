@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>第一课</title>
+</head>
+<body>
+    
+<div id="app">
+    <h1>{{title}}</h1>
+    <input v-model="text"><!-- v开头的指令，用于绑定数据 -->
+    <p>{{text}}</p>
+    <button @click.once="updateText">更新</button><!-- @click指令，用于绑定点击事件 -->
+    <table>
+        <tbody>
+            <div v-if="student.length==0">
+                <h1 style="color: red;">暂无学生信息</h1>
+            </div>
+
+            <div v-else>
+                <tr v-for="(student,index) in student" :key="index">
+                    <td>
+                        {{student.name}}
+                    </td>
+                    <td>
+                        <img v-bind:src="student.photoUr" style="width: 100px; height: 100px; object-fit: cover;">
+                    </td>
+                </tr>
+            </div>
+            
+        </tbody>
+        
+    </table>
+</div>
+
+</body>
+<script>
+Vue.createApp({
+    data(){/*存储数据*/
+        return{
+            title:"学生列表",
+            text:"",
+            student:[
+                {
+                    "name":"Iuno",
+                    "photoUr":"image/b9c972f65fcbe5ac4399165a4dee0b871955897084.png"
+                },
+                {
+                    "name":"Chun",
+                    "photoUr":"image/509942c89c07bdb1972339229efba5df3493090606188642.png"
+                }
+            ]
+        }
+    },
+    methods:{/*定义方法*/
+        updateText(){
+            this.text="beloved Iuno"
+        }
+    },
+    computed:{/*定义计算属性,通过缓存的结果,避免重复计算,提高性能*/
+        count(){
+            return this.student.length;
+        }
+    }
+}).mount('#app')
+
+</script>
+
+</html>
